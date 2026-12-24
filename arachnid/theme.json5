@@ -1,0 +1,25 @@
+{
+  name: 'Arachnid',
+  author: 'whysooraj',
+  license: 'MIT',
+  themeVersion: '1.0',
+  engineVersion: 1,
+  maxMenuRadius: 170,
+  centerTextWrapWidth: 96,
+  drawChildrenBelow: true,
+  drawWedgeSeparators: true,
+  drawSelectionWedges: true,
+  colors: {
+    'surface-color': 'rgb(20 22 26)',
+    'text-color': 'rgb(242 240 236)',
+    'muted-color': 'rgb(161 166 176)',
+    'accent-color': 'rgb(240 62 69)',
+    'web-color': 'rgba(242, 240, 236, 0.16)',
+  },
+  layers: [
+    { class: 'web-ring-layer', content: 'none' },
+    { class: 'arrow-layer', content: 'none' },
+    { class: 'icon-layer', content: 'icon' },
+    { class: 'quick-key', content: 'quick-select-key' },
+  ],
+}

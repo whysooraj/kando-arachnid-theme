@@ -1,0 +1,9 @@
+{
+  "colors": {
+    "surface-color": "rgb(30 19 21)",
+    "text-color": "rgb(250 242 242)",
+    "muted-color": "rgb(203 168 171)",
+    "accent-color": "rgb(255 59 66)",
+    "web-color": "rgba(255, 59, 66, 0.28)"
+  }
+}

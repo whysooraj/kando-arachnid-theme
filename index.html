@@ -1,0 +1,2055 @@
+<!doctype html>
+<html lang="en" data-theme="obsidian">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kando Arachnid Theme Spec &amp; Interactive Mockup</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --font-sans: "Archivo", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --ease-snap: cubic-bezier(0.22, 1, 0.36, 1);
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-full: 9999px;
+
+      /* Theme: Obsidian Suit (Default) */
+      --bg: #0b0c0e;
+      --bg-stage: #101215;
+      --surface: #14161a;
+      --surface-elevated: #1b1e24;
+      --border: rgba(242, 240, 236, 0.11);
+      --border-strong: rgba(242, 240, 236, 0.24);
+      --ink: #f2f0ec;
+      --ink-muted: #a1a6b0;
+      --ink-faint: #6f7580;
+      --accent: #f03e45;
+      --accent-hover: #f5575d;
+      --accent-ink: #0b0c0e;
+      --accent-soft: rgba(240, 62, 69, 0.14);
+      --web-line: rgba(242, 240, 236, 0.13);
+      --web-line-strong: rgba(242, 240, 236, 0.28);
+      --stage-shadow: 0 28px 64px rgba(0, 0, 0, 0.52);
+      --node-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
+      --backdrop-radial: radial-gradient(circle at 50% 48%, rgba(225, 37, 44, 0.075), transparent 58%);
+      --code-bg: #0e1013;
+      --toast-bg: #1c1f26;
+      --selection-bg: rgba(225, 37, 44, 0.32);
+      --selection-ink: #ffffff;
+      --scrollbar-thumb: rgba(242, 240, 236, 0.2);
+      --ok: #38b87c;
+      --warn: #e5a93b;
+      --err: #ff5b61;
+    }
+
+    html[data-theme="crimson"] {
+      --bg: #110b0c;
+      --bg-stage: #170f11;
+      --surface: #1e1315;
+      --surface-elevated: #28191c;
+      --border: rgba(250, 226, 226, 0.13);
+      --border-strong: rgba(250, 226, 226, 0.28);
+      --ink: #faf2f2;
+      --ink-muted: #cba8ab;
+      --ink-faint: #9b787b;
+      --accent: #ff3b42;
+      --accent-hover: #ff555b;
+      --accent-ink: #12090a;
+      --accent-soft: rgba(255, 59, 66, 0.18);
+      --web-line: rgba(250, 226, 226, 0.14);
+      --web-line-strong: rgba(255, 59, 66, 0.44);
+      --stage-shadow: 0 28px 64px rgba(0, 0, 0, 0.62);
+      --node-shadow: 0 10px 26px rgba(0, 0, 0, 0.48);
+      --backdrop-radial: radial-gradient(circle at 50% 48%, rgba(255, 59, 66, 0.13), transparent 56%);
+      --code-bg: #120c0d;
+      --toast-bg: #2a1a1d;
+      --selection-bg: rgba(255, 59, 66, 0.35);
+      --selection-ink: #ffffff;
+      --scrollbar-thumb: rgba(250, 226, 226, 0.24);
+    }
+
+    html[data-theme="chalk"] {
+      --bg: #f3f1ec;
+      --bg-stage: #eae7e0;
+      --surface: #ffffff;
+      --surface-elevated: #f8f6f2;
+      --border: rgba(20, 22, 26, 0.11);
+      --border-strong: rgba(20, 22, 26, 0.24);
+      --ink: #14161a;
+      --ink-muted: #525763;
+      --ink-faint: #666c78;
+      --accent: #c41219;
+      --accent-hover: #a50e14;
+      --accent-ink: #ffffff;
+      --accent-soft: rgba(196, 18, 25, 0.10);
+      --web-line: rgba(20, 22, 26, 0.12);
+      --web-line-strong: rgba(20, 22, 26, 0.28);
+      --stage-shadow: 0 24px 56px rgba(20, 22, 26, 0.10);
+      --node-shadow: 0 8px 20px rgba(20, 22, 26, 0.08);
+      --backdrop-radial: radial-gradient(circle at 50% 48%, rgba(196, 18, 25, 0.065), transparent 58%);
+      --code-bg: #ebe8e1;
+      --toast-bg: #14161a;
+      --selection-bg: rgba(196, 18, 25, 0.20);
+      --selection-ink: #14161a;
+      --scrollbar-thumb: rgba(20, 22, 26, 0.22);
+      --ok: #1d7a4f;
+      --warn: #946200;
+      --err: #b8141a;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    ::selection {
+      background: var(--selection-bg);
+      color: var(--selection-ink);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: geometricPrecision;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      overflow-x: hidden;
+      transition: background-color 220ms var(--ease-snap), color 220ms var(--ease-snap);
+      scrollbar-color: var(--scrollbar-thumb) transparent;
+      scrollbar-width: thin;
+    }
+
+    body::-webkit-scrollbar { width: 8px; height: 8px; }
+    body::-webkit-scrollbar-track { background: transparent; }
+    body::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: var(--radius-full); }
+
+    a { color: inherit; text-decoration: none; }
+
+    button, a[href], [role="button"], [role="tab"] {
+      cursor: pointer;
+    }
+
+    button:disabled { cursor: not-allowed; opacity: 0.45; }
+
+    button:focus-visible, a:focus-visible, [tabindex="0"]:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Top Studio Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      transition: background-color 220ms var(--ease-snap), border-color 220ms var(--ease-snap);
+    }
+
+    .topbar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .brand svg {
+      width: 22px;
+      height: 22px;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .brand-sub {
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-links a {
+      padding: 8px 12px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      border-radius: var(--radius-sm);
+      transition: color 150ms ease, background-color 150ms ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+      background: var(--surface);
+    }
+
+    .toolbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .segmented {
+      display: inline-flex;
+      padding: 3px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .segmented button {
+      border: 0;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 2px;
+      transition: color 140ms ease, background-color 140ms ease;
+      white-space: nowrap;
+    }
+
+    .segmented button:hover { color: var(--ink); }
+
+    .segmented button[aria-pressed="true"] {
+      background: var(--surface-elevated);
+      color: var(--ink);
+      box-shadow: inset 0 0 0 1px var(--border-strong);
+    }
+
+    .toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 11px;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      transition: color 140ms ease, border-color 140ms ease, background-color 140ms ease;
+      white-space: nowrap;
+    }
+
+    .toggle-btn:hover { color: var(--ink); border-color: var(--border-strong); }
+
+    .toggle-btn[aria-pressed="true"] {
+      color: var(--ink);
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Hero header (tight, authoritative, no eyebrow pill) */
+    .hero-head {
+      padding: 44px 0 28px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+      gap: 32px;
+      align-items: end;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h1 {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-weight: 800;
+      font-variation-settings: "wdth" 82;
+      font-size: clamp(2.4rem, 5.4vw, 4.4rem);
+      line-height: 0.94;
+      letter-spacing: -0.035em;
+      text-wrap: balance;
+    }
+
+    .hero-accent {
+      color: var(--accent);
+    }
+
+    .hero-copy {
+      margin: 0;
+      font-size: 0.98rem;
+      line-height: 1.55;
+      color: var(--ink-muted);
+      max-width: 52ch;
+    }
+
+    .hero-meta {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--ink-faint);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hero-meta strong {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    /* Section 1: Interactive Stage + Inspector */
+    .stage-section {
+      padding: 32px 0 64px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 316px;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .stage-frame {
+      position: relative;
+      height: 600px;
+      background: var(--bg-stage);
+      background-image: var(--backdrop-radial);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--stage-shadow);
+      overflow: hidden;
+      user-select: none;
+      touch-action: none;
+      display: grid;
+      place-items: center;
+    }
+
+    .stage-hud-top {
+      position: absolute;
+      top: 16px;
+      left: 18px;
+      right: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+      z-index: 6;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stage-hud-top .crumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--ink);
+      pointer-events: auto;
+    }
+
+    .hud-back {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 4px 8px;
+      border-radius: var(--radius-sm);
+    }
+
+    .hud-back:hover { border-color: var(--accent); color: var(--accent); }
+
+    .stage-hud-bottom {
+      position: absolute;
+      bottom: 14px;
+      left: 18px;
+      right: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      pointer-events: none;
+      z-index: 6;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-faint);
+    }
+
+    .stage-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Radial Menu */
+    .pie-stage {
+      position: relative;
+      width: 460px;
+      height: 460px;
+      z-index: 4;
+    }
+
+    .pie-web {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      transition: opacity 200ms var(--ease-snap);
+    }
+
+    .pie-web.is-hidden { opacity: 0; }
+
+    .pie-center {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 84px;
+      height: 84px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: var(--node-shadow);
+      display: grid;
+      place-items: center;
+      z-index: 5;
+      transition: transform 180ms var(--ease-snap), border-color 180ms ease, background-color 180ms ease, color 180ms ease;
+    }
+
+    .pie-center:hover {
+      border-color: var(--accent);
+      transform: translate(-50%, -50%) scale(1.04);
+    }
+
+    .pie-center:active {
+      transform: translate(-50%, -50%) scale(0.97);
+    }
+
+    .pie-center-ring {
+      position: absolute;
+      inset: 6px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border);
+      pointer-events: none;
+    }
+
+    .pie-center-arrow {
+      position: absolute;
+      inset: -1px;
+      pointer-events: none;
+      transition: transform 180ms var(--ease-snap), opacity 160ms ease;
+      opacity: 0;
+    }
+
+    .pie-center-arrow.is-visible { opacity: 1; }
+
+    .pie-center-arrow::before {
+      content: "";
+      position: absolute;
+      top: -5px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-left: 5px solid transparent;
+      border-right: 5px solid transparent;
+      border-bottom: 6px solid var(--accent);
+    }
+
+    .pie-center svg {
+      width: 34px;
+      height: 34px;
+      color: var(--ink);
+      transition: color 160ms ease, transform 220ms var(--ease-snap);
+    }
+
+    .pie-center.is-active svg { color: var(--accent); }
+
+    .pie-center-label {
+      position: absolute;
+      bottom: -26px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    /* Slice Nodes */
+    .pie-node {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 66px;
+      height: 66px;
+      margin-left: -33px;
+      margin-top: -33px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: var(--node-shadow);
+      display: grid;
+      place-items: center;
+      padding: 0;
+      opacity: 1;
+      transition:
+        transform 220ms var(--ease-snap),
+        border-color 140ms ease,
+        background-color 140ms ease,
+        color 140ms ease,
+        opacity 180ms ease;
+    }
+
+    .pie-node.is-submenu::after {
+      content: "";
+      position: absolute;
+      bottom: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 10px;
+      height: 2px;
+      border-radius: 1px;
+      background: var(--ink-faint);
+      transition: background-color 140ms ease, width 160ms var(--ease-snap);
+    }
+
+    .pie-node.is-active,
+    .pie-node:hover,
+    .pie-node:focus-visible {
+      border-color: var(--accent);
+      background: var(--surface-elevated);
+      color: var(--accent);
+      z-index: 6;
+    }
+
+    .pie-node.is-submenu.is-active::after,
+    .pie-node.is-submenu:hover::after {
+      background: var(--accent);
+      width: 16px;
+    }
+
+    .pie-node.is-parent-link {
+      background: transparent;
+      border-style: dashed;
+      border-color: var(--border-strong);
+      color: var(--ink-muted);
+      box-shadow: none;
+    }
+
+    .pie-node svg {
+      width: 24px;
+      height: 24px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.75;
+      stroke-linecap: square;
+      stroke-linejoin: miter;
+    }
+
+    .pie-caption {
+      position: absolute;
+      top: calc(100% + 9px);
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      background: var(--bg-stage);
+      padding: 2px 7px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      white-space: nowrap;
+      pointer-events: none;
+      transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
+    }
+
+    .pie-caption u {
+      text-decoration-color: var(--accent);
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1.5px;
+    }
+
+    .pie-node.is-active .pie-caption,
+    .pie-node:hover .pie-caption,
+    .pie-node:focus-visible .pie-caption {
+      color: var(--ink);
+      background: var(--surface-elevated);
+      border-color: var(--border-strong);
+    }
+
+    .pie-node.caption-top .pie-caption {
+      top: auto;
+      bottom: calc(100% + 9px);
+    }
+
+    /* Action Toast */
+    .stage-toast {
+      position: absolute;
+      top: 52px;
+      left: 50%;
+      transform: translate(-50%, -8px);
+      background: var(--toast-bg);
+      color: #f4f2ee;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 8px 14px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 8;
+      white-space: nowrap;
+      transition: opacity 180ms ease, transform 200ms var(--ease-snap);
+    }
+
+    .stage-toast.is-visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    .stage-toast span {
+      color: var(--accent);
+      margin-right: 6px;
+    }
+
+    /* Inspector Rail */
+    .inspector {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .inspector h2 {
+      margin: 0;
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .kv-list {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 9px 12px;
+      margin: 0;
+      font-size: 0.82rem;
+    }
+
+    .kv-list dt { color: var(--ink-muted); }
+
+    .kv-list dd {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+
+    .menu-jump {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .menu-jump-title {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-bottom: 2px;
+    }
+
+    .jump-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .jump-btn {
+      text-align: left;
+      padding: 8px 10px;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      transition: color 140ms ease, border-color 140ms ease, background-color 140ms ease;
+    }
+
+    .jump-btn:hover { color: var(--ink); border-color: var(--border-strong); }
+
+    .jump-btn[aria-current="true"] {
+      color: var(--ink);
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .inspector-note {
+      margin: 0;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    /* Section Headings */
+    .section-block {
+      padding: 64px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 24px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-weight: 700;
+      font-variation-settings: "wdth" 88;
+      font-size: clamp(1.5rem, 2.8vw, 2.15rem);
+      letter-spacing: -0.025em;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 0.9rem;
+      max-width: 54ch;
+    }
+
+    /* Section 2: Anatomy & States (Asymmetric board layout) */
+    .states-layout {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .state-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .state-panel.span-4 { grid-column: span 4; }
+    .state-panel.span-6 { grid-column: span 6; }
+    .state-panel.span-12 { grid-column: span 12; }
+
+    .state-canvas {
+      height: 210px;
+      background: var(--bg-stage);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .state-canvas svg {
+      width: 100%;
+      height: 100%;
+      max-width: 340px;
+      max-height: 200px;
+    }
+
+    .state-info h3 {
+      margin: 0 0 4px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .state-info p {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      line-height: 1.48;
+    }
+
+    .edge-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .edge-box {
+      padding: 16px;
+      background: var(--bg-stage);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .edge-box-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+    }
+
+    .edge-tag {
+      padding: 2px 6px;
+      border-radius: 2px;
+      font-weight: 500;
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+    }
+
+    .edge-tag.ok { border-color: var(--ok); color: var(--ok); }
+    .edge-tag.warn { border-color: var(--warn); color: var(--warn); }
+    .edge-tag.err { border-color: var(--err); color: var(--err); }
+
+    .edge-box p {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    .edge-action {
+      align-self: flex-start;
+      margin-top: 2px;
+      padding: 5px 10px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+    }
+
+    .edge-action:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Section 3: Design System */
+    .system-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .swatch-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: 1px solid var(--border);
+      font-size: 0.84rem;
+    }
+
+    .swatch-table th,
+    .swatch-table td {
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    .swatch-table th {
+      font-weight: 600;
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+    }
+
+    .swatch-chip {
+      width: 30px;
+      height: 20px;
+      border-radius: 3px;
+      border: 1px solid var(--border-strong);
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .type-sheet {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .type-row {
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .type-row:last-child { border-bottom: 0; padding-bottom: 0; }
+
+    .type-meta {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-faint);
+    }
+
+    .icon-sheet {
+      margin-top: 28px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      padding: 22px;
+    }
+
+    .icon-sheet-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .icon-sheet-head h3 {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 700;
+    }
+
+    .optical-sizes {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      color: var(--accent);
+    }
+
+    .optical-sizes figure {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      color: var(--ink-muted);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+    }
+
+    .optical-sizes svg { color: var(--accent); }
+
+    .icon-row {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .icon-cell {
+      padding: 16px 8px;
+      background: var(--bg-stage);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    .icon-cell svg {
+      width: 24px;
+      height: 24px;
+      stroke: var(--ink);
+      fill: none;
+      stroke-width: 1.75;
+      stroke-linecap: square;
+      stroke-linejoin: miter;
+    }
+
+    /* Section 4: Code Export */
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .code-panel {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--code-bg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .code-head {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .code-head span {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink);
+    }
+
+    .copy-btn {
+      padding: 6px 12px;
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--accent-ink);
+      background: var(--accent);
+      border: 0;
+      border-radius: var(--radius-sm);
+      transition: background-color 140ms ease;
+    }
+
+    .copy-btn:hover { background: var(--accent-hover); }
+
+    pre {
+      margin: 0;
+      padding: 16px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      line-height: 1.55;
+      color: var(--ink);
+      overflow-x: auto;
+      max-height: 360px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 40px;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* Responsive */
+    @media (max-width: 1080px) {
+      .hero-head { grid-template-columns: 1fr; gap: 16px; }
+      .stage-section { grid-template-columns: 1fr; }
+      .system-grid { grid-template-columns: 1fr; }
+      .spec-grid { grid-template-columns: 1fr; }
+      .state-panel.span-4 { grid-column: span 6; }
+      .state-panel.span-6 { grid-column: span 6; }
+      .icon-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 720px) {
+      .topbar-inner { height: auto; padding: 12px 16px; flex-wrap: wrap; }
+      .nav-links { order: 3; width: 100%; overflow-x: auto; }
+      .container { padding: 0 16px; }
+      .stage-frame { height: 470px; }
+      .pie-stage { width: 332px; height: 332px; }
+      .pie-node { width: 52px; height: 52px; margin-left: -26px; margin-top: -26px; }
+      .pie-node svg { width: 20px; height: 20px; }
+      .pie-center { width: 68px; height: 68px; }
+      .pie-center svg { width: 28px; height: 28px; }
+      .pie-caption { font-size: 0.7rem; padding: 1px 5px; }
+      .state-panel.span-4, .state-panel.span-6 { grid-column: span 12; }
+      .edge-strip { grid-template-columns: 1fr; }
+      .icon-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .toggle-btn, .segmented button, .nav-links a { min-height: 36px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top" aria-label="Kando Arachnid home">
+        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M16 10.5 19.2 14 18 20.5 16 22 14 20.5 12.8 14Z" fill="currentColor" />
+          <path d="M13 13.5 8 10 5 13M19 13.5 24 10 27 13M12.8 16 6.5 15.5 4.5 18.5M19.2 16 25.5 15.5 27.5 18.5M13.5 18.5 8.5 22 7 26M18.5 18.5 23.5 22 25 26M13.5 11.5 10.5 6.5 8 5.5M18.5 11.5 21.5 6.5 24 5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" />
+        </svg>
+        <span>Kando <span class="brand-sub">/ Arachnid</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Page sections">
+        <a href="#playground">Interactive</a>
+        <a href="#states">States</a>
+        <a href="#system">System</a>
+        <a href="#spec">Theme Code</a>
+      </nav>
+
+      <div class="toolbar-controls">
+        <div class="segmented" role="group" aria-label="Theme variant">
+          <button type="button" data-theme-btn="obsidian" aria-pressed="true">Obsidian</button>
+          <button type="button" data-theme-btn="crimson" aria-pressed="false">Crimson</button>
+          <button type="button" data-theme-btn="chalk" aria-pressed="false">Chalk</button>
+        </div>
+        <button type="button" class="toggle-btn" id="toggle-web" aria-pressed="true">Web lines</button>
+        <button type="button" class="toggle-btn" id="toggle-trail" aria-pressed="true">Trail</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero-head">
+      <div>
+        <h1>Arachnid radial<br /><span class="hero-accent">theme spec</span></h1>
+      </div>
+      <div>
+        <p class="hero-copy">
+          Minimalist Spider-Man optical theme built for your real Kando v3.0.1 menu tree. Carbon matte discs, single crimson reticle, razor hairline web geometry, and zero comic clutter.
+        </p>
+        <div class="hero-meta">
+          <span>Shortcut <strong>Control+Space</strong></span>
+          <span>Dead zone <strong>50px</strong></span>
+          <span>Fade <strong>75ms / 100ms</strong></span>
+          <span>Root slices <strong>8</strong></span>
+        </div>
+      </div>
+    </section>
+
+    <section id="playground" class="stage-section" aria-label="Interactive radial menu prototype">
+      <div class="stage-frame" id="stage-frame">
+        <div class="stage-hud-top">
+          <div class="crumb">
+            <button type="button" class="hud-back" id="btn-back" hidden>Back (Esc)</button>
+            <span id="hud-path">Quick Menu</span>
+          </div>
+          <span id="hud-bearing">000° / IDLE</span>
+        </div>
+
+        <div class="stage-toast" id="stage-toast" role="status" aria-live="polite"></div>
+
+        <canvas class="stage-canvas" id="trail-canvas" aria-hidden="true"></canvas>
+
+        <div class="pie-stage" id="pie-stage">
+          <svg class="pie-web" id="pie-web" viewBox="0 0 460 460" aria-hidden="true"></svg>
+
+          <button type="button" class="pie-center" id="pie-center" aria-label="Menu center hub, press to return to parent">
+            <span class="pie-center-ring" aria-hidden="true"></span>
+            <span class="pie-center-arrow" id="pie-center-arrow" aria-hidden="true"></span>
+            <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <path d="M16 10 19.6 14 18.2 21 16 23 13.8 21 12.4 14Z" fill="currentColor" />
+              <path d="M12.8 13.2 7.5 9.5 4.5 12.5M19.2 13.2 24.5 9.5 27.5 12.5M12.4 16 6 15.5 4 18.5M19.6 16 26 15.5 28 18.5M13.2 18.8 8.2 22.5 6.8 26.5M18.8 18.8 23.8 22.5 25.2 26.5M13.6 11 10.6 6 8 4.8M18.4 11 21.4 6 24 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" />
+            </svg>
+            <span class="pie-center-label" id="pie-center-label">Quick Menu</span>
+          </button>
+
+          <div id="pie-nodes" role="menu" aria-label="Kando radial items"></div>
+        </div>
+
+        <div class="stage-hud-bottom">
+          <span>Click a submenu to drill down, drag to preview marking trail</span>
+          <span>Keys 1-8, Esc back</span>
+        </div>
+      </div>
+
+      <aside class="inspector" aria-label="Menu inspector">
+        <h2>Live inspector</h2>
+        <dl class="kv-list">
+          <dt>Active menu</dt>
+          <dd id="ins-menu">Quick Menu</dd>
+          <dt>Hovered node</dt>
+          <dd id="ins-node">None</dd>
+          <dt>Node type</dt>
+          <dd id="ins-type">Root</dd>
+          <dt>Bearing</dt>
+          <dd id="ins-angle">--</dd>
+          <dt>Items in ring</dt>
+          <dd id="ins-count">8</dd>
+          <dt>Active theme</dt>
+          <dd id="ins-theme">Obsidian</dd>
+        </dl>
+
+        <div class="menu-jump">
+          <div class="menu-jump-title">Jump to real submenu</div>
+          <div class="jump-grid" id="jump-grid"></div>
+        </div>
+
+        <p class="inspector-note">
+          Populated directly from your local <span class="mono">~/.config/kando/menus.json</span> and <span class="mono">config.json</span>. Submenus show an underline indicator beneath the node circle.
+        </p>
+      </aside>
+    </section>
+
+    <section id="states" class="section-block">
+      <div class="section-head">
+        <h2>Anatomy &amp; interaction states</h2>
+        <p>Every state Kando renders across pointer rest, marking-mode drag, nested submenu navigation, and failure recovery.</p>
+      </div>
+
+      <div class="states-layout">
+        <article class="state-panel span-4">
+          <div class="state-canvas">
+            <svg viewBox="0 0 260 190" fill="none" aria-label="Idle dead zone diagram">
+              <circle cx="130" cy="95" r="68" stroke="var(--web-line)" stroke-width="1" />
+              <circle cx="130" cy="95" r="46" stroke="var(--web-line)" stroke-dasharray="3 4" stroke-width="1" />
+              <circle cx="130" cy="95" r="24" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.2" />
+              <circle cx="130" cy="95" r="3" fill="var(--ink)" />
+              <text x="130" y="178" text-anchor="middle" fill="var(--ink-muted)" font-family="IBM Plex Mono, monospace" font-size="10">DEAD ZONE: 50PX</text>
+            </svg>
+          </div>
+          <div class="state-info">
+            <h3>Idle center lock</h3>
+            <p>Pointer rests inside the 50px aperture. Hairline concentric rings sit calm at low contrast until drag crosses the 15px threshold.</p>
+          </div>
+        </article>
+
+        <article class="state-panel span-4">
+          <div class="state-canvas">
+            <svg viewBox="0 0 260 190" fill="none" aria-label="Marking drag diagram">
+              <circle cx="130" cy="95" r="68" stroke="var(--web-line)" stroke-width="1" />
+              <line x1="130" y1="95" x2="188" y2="57" stroke="var(--accent)" stroke-width="2" />
+              <circle cx="130" cy="95" r="22" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.2" />
+              <circle cx="188" cy="57" r="18" fill="var(--surface-elevated)" stroke="var(--accent)" stroke-width="1.6" />
+              <circle cx="188" cy="57" r="4" fill="var(--accent)" />
+              <text x="130" y="178" text-anchor="middle" fill="var(--ink-muted)" font-family="IBM Plex Mono, monospace" font-size="10">AIM: 056° ACTIVE</text>
+            </svg>
+          </div>
+          <div class="state-info">
+            <h3>Marking mode tension line</h3>
+            <p>Single taut crimson web thread snaps from origin to the targeted node. Center arrow rotates to match pointer bearing.</p>
+          </div>
+        </article>
+
+        <article class="state-panel span-4">
+          <div class="state-canvas">
+            <svg viewBox="0 0 260 190" fill="none" aria-label="Submenu return tether diagram">
+              <line x1="56" y1="126" x2="152" y2="88" stroke="var(--border-strong)" stroke-dasharray="4 4" stroke-width="1.2" />
+              <circle cx="56" cy="126" r="16" fill="var(--bg)" stroke="var(--border-strong)" stroke-dasharray="3 3" stroke-width="1.2" />
+              <circle cx="152" cy="88" r="56" stroke="var(--web-line)" stroke-width="1" />
+              <circle cx="152" cy="88" r="19" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.4" />
+              <circle cx="152" cy="32" r="10" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.1" />
+              <circle cx="208" cy="88" r="10" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.1" />
+              <circle cx="152" cy="144" r="10" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.1" />
+              <text x="130" y="178" text-anchor="middle" fill="var(--ink-muted)" font-family="IBM Plex Mono, monospace" font-size="10">PARENT TETHER: 150PX</text>
+            </svg>
+          </div>
+          <div class="state-info">
+            <h3>Submenu breadcrumb</h3>
+            <p>Drilling into a submenu shifts the origin outward while preserving a dashed silk tether back to the parent ring.</p>
+          </div>
+        </article>
+
+        <article class="state-panel span-12">
+          <div class="state-info">
+            <h3>Operational edge states</h3>
+            <p>Test how the theme communicates empty menu slots, icon resolution, and launch failures without breaking radial symmetry.</p>
+          </div>
+          <div class="edge-strip">
+            <div class="edge-box">
+              <div class="edge-box-head"><span>Empty slot</span><span class="edge-tag warn">EMPTY</span></div>
+              <p>No command bound to this sector. Open Kando Menu Editor to assign an app, hotkey, or submenu.</p>
+              <button type="button" class="edge-action" data-toast-msg="Simulated: Opened Menu Editor">Open editor</button>
+            </div>
+            <div class="edge-box">
+              <div class="edge-box-head"><span>Icon loading</span><span class="edge-tag ok">LOADING</span></div>
+              <p>Fetching vector glyphs from <span class="mono">material-symbols-rounded</span> and <span class="mono">simple-icons</span> theme cache.</p>
+              <button type="button" class="edge-action" data-toast-msg="Simulated: Reloaded icon cache">Reload icons</button>
+            </div>
+            <div class="edge-box">
+              <div class="edge-box-head"><span>Launch error</span><span class="edge-tag err">ERROR</span></div>
+              <p>Target executable failed to spawn from command slice. Check path or Wayland environment permissions.</p>
+              <button type="button" class="edge-action" data-toast-msg="Simulated: Retried launch command">Retry action</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="system" class="section-block">
+      <div class="section-head">
+        <h2>Design system &amp; tokens</h2>
+        <p>Palette, contrast ratios, variable typography, and bespoke angular SVG iconography tuned for high-speed peripheral recognition.</p>
+      </div>
+
+      <div class="system-grid">
+        <div style="overflow-x:auto;">
+          <table class="swatch-table" id="swatch-table" aria-label="Theme color tokens">
+            <thead>
+              <tr>
+                <th>Role</th>
+                <th>Sample</th>
+                <th>Token</th>
+                <th>Value</th>
+                <th>Contrast</th>
+              </tr>
+            </thead>
+            <tbody id="swatch-body"></tbody>
+          </table>
+        </div>
+
+        <div class="type-sheet">
+          <div class="type-row">
+            <span class="type-meta">Display / Archivo Condensed 800 / -0.035em</span>
+            <div style="font-size:2rem;font-weight:800;font-variation-settings:'wdth' 82;letter-spacing:-0.035em;line-height:1;">Quick Menu</div>
+          </div>
+          <div class="type-row">
+            <span class="type-meta">Node Label / Archivo 600 / 12.5px</span>
+            <div style="font-size:0.95rem;font-weight:600;letter-spacing:-0.01em;">Dev &amp; AI, Obsidian, Area Shot, Audio</div>
+          </div>
+          <div class="type-row">
+            <span class="type-meta">Technical Data / IBM Plex Mono 400 / Tabular</span>
+            <div class="mono" style="color:var(--ink-muted);">045° · 50px · 75ms · Control+Space · rgb(240 62 69)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="icon-sheet">
+        <div class="icon-sheet-head">
+          <h3>Spider-Reticle emblem &amp; root slice glyphs</h3>
+          <div class="optical-sizes">
+            <figure>
+              <svg width="48" height="48" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <path d="M16 10 19.6 14 18.2 21 16 23 13.8 21 12.4 14Z" fill="currentColor" />
+                <path d="M12.8 13.2 7.5 9.5 4.5 12.5M19.2 13.2 24.5 9.5 27.5 12.5M12.4 16 6 15.5 4 18.5M19.6 16 26 15.5 28 18.5M13.2 18.8 8.2 22.5 6.8 26.5M18.8 18.8 23.8 22.5 25.2 26.5M13.6 11 10.6 6 8 4.8M18.4 11 21.4 6 24 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" />
+              </svg>
+              <figcaption>48px</figcaption>
+            </figure>
+            <figure>
+              <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <path d="M16 10 19.6 14 18.2 21 16 23 13.8 21 12.4 14Z" fill="currentColor" />
+                <path d="M12.8 13.2 7.5 9.5 4.5 12.5M19.2 13.2 24.5 9.5 27.5 12.5M12.4 16 6 15.5 4 18.5M19.6 16 26 15.5 28 18.5M13.2 18.8 8.2 22.5 6.8 26.5M18.8 18.8 23.8 22.5 25.2 26.5M13.6 11 10.6 6 8 4.8M18.4 11 21.4 6 24 4.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" />
+              </svg>
+              <figcaption>28px</figcaption>
+            </figure>
+            <figure>
+              <svg width="16" height="16" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <path d="M16 9.5 20 14 18.2 21.5 16 23.5 13.8 21.5 12 14Z" fill="currentColor" />
+                <path d="M12.5 13 7 9.5 4 12.5M19.5 13 25 9.5 28 12.5M12 16.2 5.5 15.8 3.5 19M20 16.2 26.5 15.8 28.5 19M13.2 19 8 23 6.5 27M18.8 19 24 23 25.5 27" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" />
+              </svg>
+              <figcaption>16px</figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="icon-row" id="icon-row"></div>
+      </div>
+    </section>
+
+    <section id="spec" class="section-block">
+      <div class="section-head">
+        <h2>Ready-to-ship Kando theme code</h2>
+        <p>Updates live with your selected variant (Obsidian, Crimson, or Chalk). Target path: <span class="mono">~/.config/kando/menu-themes/arachnid/</span></p>
+      </div>
+
+      <div class="spec-grid">
+        <div class="code-panel">
+          <div class="code-head">
+            <span>theme.json</span>
+            <button type="button" class="copy-btn" data-copy-target="code-json">Copy JSON</button>
+          </div>
+          <pre id="code-json"></pre>
+        </div>
+
+        <div class="code-panel">
+          <div class="code-head">
+            <span>theme.css</span>
+            <button type="button" class="copy-btn" data-copy-target="code-css">Copy CSS</button>
+          </div>
+          <pre id="code-css"></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <div class="footer-inner">
+      <span>Kando Arachnid minimalist theme spec. Built from your local Kando v3.0.1 configuration.</span>
+      <span class="mono">Archivo + IBM Plex Mono · Custom 1.75px SVG</span>
+    </div>
+  </footer>
+
+  <script>
+    const ICONS = {
+      apps: '<rect x="4" y="4" width="6.5" height="6.5"/><rect x="13.5" y="4" width="6.5" height="6.5"/><rect x="4" y="13.5" width="6.5" height="6.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5"/>',
+      code: '<path d="M8.5 7 3.5 12l5 5M15.5 7l5 5-5 5M13.2 5l-2.4 14"/>',
+      next_ws: '<path d="M4 12h14M13 6l6 6-6 6"/>',
+      prev_ws: '<path d="M20 12H6M11 6l-6 6 6 6"/>',
+      windows: '<rect x="4" y="5" width="12" height="10"/><path d="M9 19h11V9"/>',
+      audio: '<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9a4 4 0 0 1 0 6M19.5 6.5a7.5 7.5 0 0 1 0 11"/>',
+      system: '<path d="M4 7h10M18 7h2M4 12h4M12 12h8M4 17h12M20 17h0"/><rect x="14" y="5" width="4" height="4"/><rect x="8" y="10" width="4" height="4"/><rect x="16" y="15" width="4" height="4"/>',
+      web: '<circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4a12 12 0 0 1 0 16M12 4a12 12 0 0 0 0 16"/>',
+      terminal: '<path d="M5 7l5 5-5 5M12 17h7"/>',
+      doc: '<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h5"/>',
+      folder: '<path d="M3 6h6l2 2h10v11H3z"/>',
+      play: '<path d="M7 5l12 7-12 7z"/>',
+      chat: '<path d="M4 5h16v11H9l-5 4z"/>',
+      bolt: '<path d="M13 3L5 13h6l-1 8 9-10h-6z"/>',
+      grid: '<rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><rect x="14" y="14" width="6" height="6"/>',
+      max: '<rect x="5" y="5" width="14" height="14"/><path d="M5 9h14"/>',
+      close: '<path d="M6 6l12 12M18 6L6 18"/>',
+      mute: '<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l4 6M21 9l-4 6"/>',
+      shot: '<path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4"/><rect x="9" y="9" width="6" height="6"/>',
+      lock: '<rect x="6" y="11" width="12" height="9"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3"/>',
+      search: '<circle cx="10.5" cy="10.5" r="5.5"/><path d="M15 15l5 5"/>',
+      back: '<path d="M19 12H5M11 6l-6 6 6 6"/>'
+    };
+
+    const MENU_TREE = {
+      id: "root",
+      name: "Quick Menu",
+      children: [
+        {
+          id: "apps",
+          name: "Apps",
+          icon: "apps",
+          children: [
+            { name: "Zen Browser", icon: "web" },
+            { name: "Kitty", icon: "terminal" },
+            { name: "Obsidian", icon: "doc" },
+            { name: "Notion", icon: "doc" },
+            { name: "Yazi", icon: "folder" },
+            { name: "Files", icon: "folder" },
+            { name: "Spotify", icon: "audio" },
+            { name: "Yapfast", icon: "chat" },
+            { name: "ZapFast", icon: "bolt" }
+          ]
+        },
+        {
+          id: "dev",
+          name: "Dev & AI",
+          icon: "code",
+          children: [
+            { name: "OpenCode", icon: "code" },
+            { name: "OpenCode UI", icon: "windows" },
+            { name: "Agy CLI", icon: "terminal" },
+            { name: "Antigravity", icon: "bolt" },
+            { name: "Cursor", icon: "code" },
+            { name: "VS Code", icon: "code" },
+            { name: "Zed", icon: "code" },
+            { name: "Neovim", icon: "terminal" },
+            { name: "Lazydocker", icon: "grid" }
+          ]
+        },
+        { name: "Next WS", icon: "next_ws" },
+        {
+          id: "windows",
+          name: "Windows",
+          icon: "windows",
+          children: [
+            { name: "Overview", icon: "grid" },
+            { name: "Maximize", icon: "max" },
+            { name: "Float", icon: "windows" },
+            { name: "Close", icon: "close" }
+          ]
+        },
+        {
+          id: "audio",
+          name: "Audio",
+          icon: "audio",
+          children: [
+            { name: "Next", icon: "next_ws" },
+            { name: "Play/Pause", icon: "play" },
+            { name: "Mute", icon: "mute" },
+            { name: "Previous", icon: "prev_ws" },
+            { name: "Vol +5%", icon: "audio" },
+            { name: "Vol -5%", icon: "audio" }
+          ]
+        },
+        {
+          id: "system",
+          name: "System",
+          icon: "system",
+          children: [
+            { name: "Clipboard", icon: "doc" },
+            { name: "Area Shot", icon: "shot" },
+            { name: "Full Shot", icon: "max" },
+            { name: "btop", icon: "terminal" },
+            { name: "Vicinae", icon: "search" },
+            { name: "Wallpapers", icon: "grid" },
+            { name: "Settings", icon: "system" },
+            { name: "Lock", icon: "lock" }
+          ]
+        },
+        { name: "Prev WS", icon: "prev_ws" },
+        {
+          id: "web",
+          name: "Web & AI",
+          icon: "web",
+          children: [
+            { name: "GitHub", icon: "code" },
+            { name: "Claude", icon: "chat" },
+            { name: "ChatGPT", icon: "chat" },
+            { name: "YouTube", icon: "play" },
+            { name: "Local :3000", icon: "web" }
+          ]
+        }
+      ]
+    };
+
+    const THEMES = {
+      obsidian: {
+        label: "Obsidian",
+        colors: [
+          { role: "Base canvas", token: "--arachnid-bg", hex: "#0b0c0e", rgb: "rgb(11 12 14)", contrast: "17.2:1 ink" },
+          { role: "Node disc", token: "--arachnid-surface", hex: "#14161a", rgb: "rgb(20 22 26)", contrast: "15.9:1 ink" },
+          { role: "Primary ink", token: "--arachnid-text", hex: "#f2f0ec", rgb: "rgb(242 240 236)", contrast: "AAA 15.9:1" },
+          { role: "Secondary ink", token: "--arachnid-muted", hex: "#a1a6b0", rgb: "rgb(161 166 176)", contrast: "AA 7.4:1" },
+          { role: "Spider crimson", token: "--arachnid-accent", hex: "#f03e45", rgb: "rgb(240 62 69)", contrast: "AA 4.7:1" }
+        ]
+      },
+      crimson: {
+        label: "Crimson",
+        colors: [
+          { role: "Base canvas", token: "--arachnid-bg", hex: "#110b0c", rgb: "rgb(17 11 12)", contrast: "17.7:1 ink" },
+          { role: "Node disc", token: "--arachnid-surface", hex: "#1e1315", rgb: "rgb(30 19 21)", contrast: "16.4:1 ink" },
+          { role: "Primary ink", token: "--arachnid-text", hex: "#faf2f2", rgb: "rgb(250 242 242)", contrast: "AAA 16.4:1" },
+          { role: "Secondary ink", token: "--arachnid-muted", hex: "#cba8ab", rgb: "rgb(203 168 171)", contrast: "AA 8.4:1" },
+          { role: "Signal red", token: "--arachnid-accent", hex: "#ff3b42", rgb: "rgb(255 59 66)", contrast: "AA 5.1:1" }
+        ]
+      },
+      chalk: {
+        label: "Chalk",
+        colors: [
+          { role: "Base canvas", token: "--arachnid-bg", hex: "#f3f1ec", rgb: "rgb(243 241 236)", contrast: "16.0:1 ink" },
+          { role: "Node disc", token: "--arachnid-surface", hex: "#ffffff", rgb: "rgb(255 255 255)", contrast: "18.1:1 ink" },
+          { role: "Primary ink", token: "--arachnid-text", hex: "#14161a", rgb: "rgb(20 22 26)", contrast: "AAA 18.1:1" },
+          { role: "Secondary ink", token: "--arachnid-muted", hex: "#525763", rgb: "rgb(82 87 99)", contrast: "AA 6.4:1" },
+          { role: "Print crimson", token: "--arachnid-accent", hex: "#c41219", rgb: "rgb(196 18 25)", contrast: "AA 6.1:1" }
+        ]
+      }
+    };
+
+    const state = {
+      theme: "obsidian",
+      showWeb: true,
+      showTrail: true,
+      stack: [MENU_TREE],
+      hoveredIndex: -1,
+      dragging: false,
+      dragPoints: []
+    };
+
+    const pieStage = document.getElementById("pie-stage");
+    const pieWeb = document.getElementById("pie-web");
+    const pieNodes = document.getElementById("pie-nodes");
+    const pieCenter = document.getElementById("pie-center");
+    const pieCenterLabel = document.getElementById("pie-center-label");
+    const pieCenterArrow = document.getElementById("pie-center-arrow");
+    const hudPath = document.getElementById("hud-path");
+    const hudBearing = document.getElementById("hud-bearing");
+    const btnBack = document.getElementById("btn-back");
+    const stageToast = document.getElementById("stage-toast");
+    const stageFrame = document.getElementById("stage-frame");
+    const trailCanvas = document.getElementById("trail-canvas");
+    const ctx = trailCanvas.getContext("2d");
+
+    let toastTimer = null;
+
+    function showToast(label, prefix = "ACTION") {
+      stageToast.innerHTML = "";
+      const tag = document.createElement("span");
+      tag.textContent = prefix;
+      stageToast.appendChild(tag);
+      stageToast.appendChild(document.createTextNode(label));
+      stageToast.classList.add("is-visible");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => stageToast.classList.remove("is-visible"), 2200);
+    }
+
+    function currentMenu() {
+      return state.stack[state.stack.length - 1];
+    }
+
+    function getRadius() {
+      return window.innerWidth <= 720 ? 120 : 164;
+    }
+
+    function renderWeb(items, activeIdx = -1) {
+      const size = 460;
+      const cx = size / 2;
+      const cy = size / 2;
+      const rOuter = 164;
+      const rMid = 108;
+      const rInner = 48;
+
+      let markup = "";
+      markup += `<circle cx="${cx}" cy="${cy}" r="${rOuter}" fill="none" stroke="var(--web-line)" stroke-width="1"/>`;
+      markup += `<circle cx="${cx}" cy="${cy}" r="${rMid}" fill="none" stroke="var(--web-line)" stroke-width="1" stroke-dasharray="2 5"/>`;
+      markup += `<circle cx="${cx}" cy="${cy}" r="${rInner}" fill="none" stroke="var(--web-line-strong)" stroke-width="1"/>`;
+
+      const step = (Math.PI * 2) / Math.max(items.length, 1);
+
+      items.forEach((_, idx) => {
+        const angle = -Math.PI / 2 + idx * step;
+        const x1 = cx + Math.cos(angle) * 42;
+        const y1 = cy + Math.sin(angle) * 42;
+        const x2 = cx + Math.cos(angle) * rOuter;
+        const y2 = cy + Math.sin(angle) * rOuter;
+        const isActive = idx === activeIdx;
+        markup += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${isActive ? "var(--accent)" : "var(--web-line)"}" stroke-width="${isActive ? "2" : "1"}"/>`;
+      });
+
+      if (items.length >= 3) {
+        const webRing = (rad) => {
+          const pts = [];
+          for (let i = 0; i < items.length; i++) {
+            const a = -Math.PI / 2 + i * step;
+            pts.push(`${(cx + Math.cos(a) * rad).toFixed(1)},${(cy + Math.sin(a) * rad).toFixed(1)}`);
+          }
+          return `<polygon points="${pts.join(" ")}" fill="none" stroke="var(--web-line)" stroke-width="0.9"/>`;
+        };
+        markup += webRing(136);
+      }
+
+      pieWeb.innerHTML = markup;
+      pieWeb.classList.toggle("is-hidden", !state.showWeb);
+    }
+
+    function updateInspector(item = null, deg = null) {
+      const menu = currentMenu();
+      document.getElementById("ins-menu").textContent = menu.name;
+      document.getElementById("ins-count").textContent = String(menu.children.length);
+      document.getElementById("ins-theme").textContent = THEMES[state.theme].label;
+      document.getElementById("ins-node").textContent = item ? item.name : "None";
+      document.getElementById("ins-type").textContent = item
+        ? item.isBack ? "Parent Link" : item.children ? "Submenu" : "Command"
+        : "Center Hub";
+      document.getElementById("ins-angle").textContent = deg !== null ? `${String(Math.round(deg)).padStart(3, "0")}°` : "--";
+      hudBearing.textContent = deg !== null
+        ? `${String(Math.round(deg)).padStart(3, "0")}° / ${item.name.toUpperCase()}`
+        : `000° / ${menu.name.toUpperCase()}`;
+
+      if (deg !== null) {
+        pieCenterArrow.style.transform = `rotate(${deg}deg)`;
+        pieCenterArrow.classList.add("is-visible");
+        pieCenter.classList.add("is-active");
+      } else {
+        pieCenterArrow.classList.remove("is-visible");
+        pieCenter.classList.remove("is-active");
+      }
+    }
+
+    function formatCaption(name, idx) {
+      const key = idx < 8 ? String(idx + 1) : null;
+      const frag = document.createDocumentFragment();
+      const first = name.slice(0, 1);
+      const u = document.createElement("u");
+      u.textContent = first;
+      frag.appendChild(u);
+      frag.appendChild(document.createTextNode(name.slice(1)));
+      if (key) {
+        const hint = document.createElement("span");
+        hint.style.fontFamily = "var(--font-mono)";
+        hint.style.fontSize = "0.66rem";
+        hint.style.marginLeft = "5px";
+        hint.style.color = "var(--ink-faint)";
+        hint.textContent = key;
+        frag.appendChild(hint);
+      }
+      return frag;
+    }
+
+    function renderMenu() {
+      const menu = currentMenu();
+      const isNested = state.stack.length > 1;
+      const items = isNested
+        ? [...menu.children, { name: "Back", icon: "back", isBack: true }]
+        : menu.children;
+
+      pieNodes.innerHTML = "";
+      const radius = getRadius();
+      const step = (Math.PI * 2) / items.length;
+
+      hudPath.textContent = state.stack.map((m) => m.name).join(" / ");
+      pieCenterLabel.textContent = menu.name;
+      btnBack.hidden = !isNested;
+
+      items.forEach((item, idx) => {
+        const angle = -Math.PI / 2 + idx * step;
+        const deg = ((idx * 360) / items.length) % 360;
+        const x = Math.cos(angle) * radius;
+        const y = Math.sin(angle) * radius;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pie-node";
+        btn.setAttribute("role", "menuitem");
+        btn.setAttribute("aria-label", item.name);
+        if (item.children) btn.classList.add("is-submenu");
+        if (item.isBack) btn.classList.add("is-parent-link");
+        if (y < -20) btn.classList.add("caption-top");
+
+        btn.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+
+        const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        svg.setAttribute("viewBox", "0 0 24 24");
+        svg.setAttribute("aria-hidden", "true");
+        svg.innerHTML = ICONS[item.icon] || ICONS.grid;
+        btn.appendChild(svg);
+
+        const cap = document.createElement("span");
+        cap.className = "pie-caption";
+        cap.appendChild(formatCaption(item.name, idx));
+        btn.appendChild(cap);
+
+        const onFocusNode = () => {
+          state.hoveredIndex = idx;
+          renderWeb(items, idx);
+          updateInspector(item, deg);
+        };
+
+        const onBlurNode = () => {
+          state.hoveredIndex = -1;
+          renderWeb(items, -1);
+          updateInspector(null, null);
+        };
+
+        btn.addEventListener("pointerenter", onFocusNode);
+        btn.addEventListener("focus", onFocusNode);
+        btn.addEventListener("pointerleave", onBlurNode);
+        btn.addEventListener("blur", onBlurNode);
+
+        btn.addEventListener("click", () => {
+          if (item.isBack) {
+            goBack();
+          } else if (item.children) {
+            state.stack.push(item);
+            renderMenu();
+            showToast(`Opened ${item.name}`, "SUBMENU");
+          } else {
+            showToast(`Triggered ${item.name}`, "LAUNCH");
+          }
+        });
+
+        pieNodes.appendChild(btn);
+      });
+
+      renderWeb(items, -1);
+      updateInspector(null, null);
+      renderJumpButtons();
+    }
+
+    function goBack() {
+      if (state.stack.length > 1) {
+        state.stack.pop();
+        renderMenu();
+        showToast(`Returned to ${currentMenu().name}`, "BACK");
+      }
+    }
+
+    function renderJumpButtons() {
+      const jumpGrid = document.getElementById("jump-grid");
+      jumpGrid.innerHTML = "";
+      const targets = [MENU_TREE, ...MENU_TREE.children.filter((c) => c.children)];
+      targets.forEach((m) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "jump-btn";
+        b.textContent = m.name;
+        b.setAttribute("aria-current", currentMenu().id === m.id ? "true" : "false");
+        b.addEventListener("click", () => {
+          state.stack = m.id === "root" ? [MENU_TREE] : [MENU_TREE, m];
+          renderMenu();
+        });
+        jumpGrid.appendChild(b);
+      });
+    }
+
+    function renderSwatches() {
+      const body = document.getElementById("swatch-body");
+      body.innerHTML = "";
+      THEMES[state.theme].colors.forEach((c) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${c.role}</td>
+          <td><span class="swatch-chip" style="background:${c.hex};"></span></td>
+          <td class="mono">${c.token}</td>
+          <td class="mono">${c.hex}</td>
+          <td class="mono" style="color:var(--ink-muted);">${c.contrast}</td>
+        `;
+        body.appendChild(tr);
+      });
+    }
+
+    function renderIconSheet() {
+      const row = document.getElementById("icon-row");
+      row.innerHTML = "";
+      MENU_TREE.children.forEach((item) => {
+        const cell = document.createElement("div");
+        cell.className = "icon-cell";
+        cell.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[item.icon]}</svg><span>${item.name}</span>`;
+        row.appendChild(cell);
+      });
+    }
+
+    function renderExportCode() {
+      const t = THEMES[state.theme];
+      const bg = t.colors[0].rgb;
+      const surface = t.colors[1].rgb;
+      const text = t.colors[2].rgb;
+      const muted = t.colors[3].rgb;
+      const accent = t.colors[4].rgb;
+
+      const themeJson = {
+        name: `Arachnid (${t.label})`,
+        author: "whysooraj",
+        themeVersion: "1.0",
+        engineVersion: 1,
+        license: "MIT",
+        maxMenuRadius: 170,
+        centerDeadZone: 50,
+        drawChildrenBelow: true,
+        drawCenterText: true,
+        selectionWedge: {
+          innerRadius: 48,
+          outerRadius: 164
+        },
+        colors: {
+          "background-color": surface,
+          "text-color": text,
+          "muted-color": muted,
+          "accent-color": accent,
+          "stage-backdrop": bg
+        }
+      };
+
+      const themeCss = `.menu-node {
+  --arachnid-bg: ${t.colors[0].hex};
+  --arachnid-surface: ${t.colors[1].hex};
+  --arachnid-text: ${t.colors[2].hex};
+  --arachnid-muted: ${t.colors[3].hex};
+  --arachnid-accent: ${t.colors[4].hex};
+  --arachnid-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  font-family: "Archivo", sans-serif;
+  color: var(--arachnid-text);
+  background: var(--arachnid-surface);
+  border: 1px solid color-mix(in srgb, var(--arachnid-text) 22%, transparent);
+  transition: transform 220ms var(--arachnid-ease), border-color 140ms ease;
+}
+
+.menu-node.hovered,
+.menu-node.dragged {
+  border-color: var(--arachnid-accent);
+  color: var(--arachnid-accent);
+}
+
+.menu-center {
+  background: var(--arachnid-surface);
+  border: 1px solid color-mix(in srgb, var(--arachnid-text) 26%, transparent);
+}
+
+.menu-center.hovered {
+  border-color: var(--arachnid-accent);
+}`;
+
+      document.getElementById("code-json").textContent = JSON.stringify(themeJson, null, 2);
+      document.getElementById("code-css").textContent = themeCss;
+    }
+
+    function setTheme(theme) {
+      state.theme = theme;
+      document.documentElement.setAttribute("data-theme", theme);
+      document.querySelectorAll("[data-theme-btn]").forEach((btn) => {
+        btn.setAttribute("aria-pressed", btn.dataset.themeBtn === theme ? "true" : "false");
+      });
+      renderSwatches();
+      renderExportCode();
+      document.getElementById("ins-theme").textContent = THEMES[theme].label;
+      drawTrail();
+    }
+
+    // Marking Mode Gesture Trail Canvas
+    function resizeCanvas() {
+      const rect = stageFrame.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      trailCanvas.width = rect.width * dpr;
+      trailCanvas.height = rect.height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function drawTrail() {
+      const rect = stageFrame.getBoundingClientRect();
+      ctx.clearRect(0, 0, rect.width, rect.height);
+      if (!state.showTrail || state.dragPoints.length < 2) return;
+
+      const styles = getComputedStyle(document.documentElement);
+      const accent = styles.getPropertyValue("--accent").trim();
+
+      ctx.beginPath();
+      ctx.moveTo(state.dragPoints[0].x, state.dragPoints[0].y);
+      for (let i = 1; i < state.dragPoints.length; i++) {
+        ctx.lineTo(state.dragPoints[i].x, state.dragPoints[i].y);
+      }
+      ctx.strokeStyle = accent;
+      ctx.lineWidth = 2;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.stroke();
+
+      const last = state.dragPoints[state.dragPoints.length - 1];
+      ctx.beginPath();
+      ctx.arc(last.x, last.y, 4, 0, Math.PI * 2);
+      ctx.fillStyle = accent;
+      ctx.fill();
+    }
+
+    stageFrame.addEventListener("pointerdown", (e) => {
+      if (e.target.closest("button")) return;
+      state.dragging = true;
+      const rect = stageFrame.getBoundingClientRect();
+      state.dragPoints = [{ x: e.clientX - rect.left, y: e.clientY - rect.top }];
+      drawTrail();
+    });
+
+    stageFrame.addEventListener("pointermove", (e) => {
+      if (!state.dragging) return;
+      const rect = stageFrame.getBoundingClientRect();
+      state.dragPoints.push({ x: e.clientX - rect.left, y: e.clientY - rect.top });
+      if (state.dragPoints.length > 64) state.dragPoints.shift();
+      drawTrail();
+    });
+
+    const endDrag = () => {
+      if (!state.dragging) return;
+      state.dragging = false;
+      setTimeout(() => {
+        if (!state.dragging) {
+          state.dragPoints = [];
+          drawTrail();
+        }
+      }, 260);
+    };
+
+    stageFrame.addEventListener("pointerup", endDrag);
+    stageFrame.addEventListener("pointercancel", endDrag);
+    stageFrame.addEventListener("pointerleave", endDrag);
+
+    // Controls
+    document.querySelectorAll("[data-theme-btn]").forEach((btn) => {
+      btn.addEventListener("click", () => setTheme(btn.dataset.themeBtn));
+    });
+
+    document.getElementById("toggle-web").addEventListener("click", (e) => {
+      state.showWeb = !state.showWeb;
+      e.currentTarget.setAttribute("aria-pressed", String(state.showWeb));
+      pieWeb.classList.toggle("is-hidden", !state.showWeb);
+    });
+
+    document.getElementById("toggle-trail").addEventListener("click", (e) => {
+      state.showTrail = !state.showTrail;
+      e.currentTarget.setAttribute("aria-pressed", String(state.showTrail));
+      if (!state.showTrail) {
+        state.dragPoints = [];
+        drawTrail();
+      }
+    });
+
+    pieCenter.addEventListener("click", () => {
+      if (state.stack.length > 1) {
+        goBack();
+      } else {
+        showToast("Centered on Quick Menu root", "HUB");
+      }
+    });
+
+    btnBack.addEventListener("click", goBack);
+
+    document.querySelectorAll("[data-toast-msg]").forEach((btn) => {
+      btn.addEventListener("click", () => showToast(btn.dataset.toastMsg, "STATE"));
+    });
+
+    document.querySelectorAll("[data-copy-target]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const text = document.getElementById(btn.dataset.copyTarget).textContent;
+        const original = btn.textContent;
+        try {
+          await navigator.clipboard.writeText(text);
+          btn.textContent = "Copied";
+        } catch {
+          btn.textContent = "Select & copy";
+        }
+        setTimeout(() => { btn.textContent = original; }, 1600);
+      });
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+      if (e.key === "Escape") {
+        goBack();
+        return;
+      }
+      if (/^[1-8]$/.test(e.key)) {
+        const idx = Number(e.key) - 1;
+        const buttons = pieNodes.querySelectorAll(".pie-node");
+        if (buttons[idx]) buttons[idx].click();
+      }
+    });
+
+    window.addEventListener("resize", () => {
+      resizeCanvas();
+      renderMenu();
+    });
+
+    resizeCanvas();
+    renderIconSheet();
+    renderSwatches();
+    renderExportCode();
+    renderMenu();
+  </script>
+</body>
+</html>
