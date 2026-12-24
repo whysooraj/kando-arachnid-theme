@@ -71,7 +71,7 @@
     justify-content: center;
     border-radius: 9999px;
     background-color: var(--surface-color);
-    border: 1.5px solid color-mix(in srgb, var(--accent-color) 65%, transparent);
+    border: 1.5px solid color-mix(in srgb, var(--accent-color) 86%, transparent);
     box-shadow: 0 10px 24px rgba(0, 0, 0, 0.48);
   }
 
@@ -81,7 +81,7 @@
     left: calc(-1 * var(--center-size) / 2);
     width: var(--center-size);
     height: var(--center-size);
-    border: 1.5px solid color-mix(in srgb, var(--accent-color) 78%, transparent);
+    border: 1.5px solid var(--accent-color);
   }
 
   &.active > .icon-layer::after {
@@ -89,7 +89,7 @@
     position: absolute;
     inset: 6px;
     border-radius: 9999px;
-    border: 1px solid color-mix(in srgb, var(--accent-color) 46%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent-color) 72%, transparent);
     pointer-events: none;
   }
 
@@ -136,7 +136,7 @@
     top: -170px;
     left: -170px;
     background-color: var(--accent-color);
-    opacity: 0.9;
+    opacity: 1;
     -webkit-mask: url(assets/web-ring.svg) no-repeat center / contain;
     mask: url(assets/web-ring.svg) no-repeat center / contain;
   }
@@ -247,7 +247,7 @@
     opacity: 0;
     color: var(--text-color);
     background-color: color-mix(in srgb, var(--surface-color) 94%, transparent);
-    border: 1px solid color-mix(in srgb, var(--accent-color) 52%, transparent);
+    border: 1px solid color-mix(in srgb, var(--text-color) 14%, transparent);
     border-radius: 4px;
     padding: 2px 7px;
     font-size: 11.5px;
@@ -324,8 +324,8 @@
     left: calc(0.5 * var(--child-size) - 11px);
     border-radius: 3px;
     background: var(--surface-color);
-    border: 1px solid color-mix(in srgb, var(--accent-color) 62%, transparent);
-    color: var(--text-color);
+    border: 1px solid color-mix(in srgb, var(--text-color) 28%, transparent);
+    color: var(--muted-color);
     font-family: "IBM Plex Mono", ui-monospace, monospace;
     font-size: 9.5px;
     font-weight: 500;
