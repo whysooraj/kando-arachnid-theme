@@ -1,5 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 340" fill="none">
-  <circle cx="170" cy="170" r="146" stroke="white" stroke-opacity="0.16" stroke-width="1"/>
-  <circle cx="170" cy="170" r="110" stroke="white" stroke-opacity="0.12" stroke-width="1" stroke-dasharray="2 6"/>
-  <circle cx="170" cy="170" r="56" stroke="white" stroke-opacity="0.22" stroke-width="1"/>
+  <circle cx="170" cy="170" r="132" stroke="white" stroke-opacity="0.16" stroke-width="1"/>
+  <polygon points="170,60 247.8,92.2 280,170 247.8,247.8 170,280 92.2,247.8 60,170 92.2,92.2" stroke="white" stroke-opacity="0.13" stroke-width="1"/>
+  <circle cx="170" cy="170" r="86" stroke="white" stroke-opacity="0.14" stroke-width="1" stroke-dasharray="2 5"/>
+  <circle cx="170" cy="170" r="50" stroke="white" stroke-opacity="0.24" stroke-width="1"/>
+  <line x1="170" y1="124" x2="170" y2="38" stroke="white" stroke-opacity="0.14" stroke-width="1"/>
+  <line x1="202.5" y1="137.5" x2="263.3" y2="76.7" stroke="white" stroke-opacity="0.14" stroke-width="1"/>
+  <line x1="216" y1="170" x2="302" y2="170" stroke="white" stroke-opacity="0.14" stroke-width="1"/>
+  <line x1="202.5" y1="202.5" x2="263.3" y2="263.3" stroke="white" stroke-opacity="0.14" stroke-width="1"/>
+  <line x1="170" y1="216" x2="170" y2="302" stroke="white" stroke-opacity="0.14" stroke-width="1"/>
+  <line x1="137.5" y1="202.5" x2="76.7" y2="263.3" stroke="white" stroke-opacity="0.14" stroke-width="1"/>
+  <line x1="124" y1="170" x2="38" y2="170" stroke="white" stroke-opacity="0.14" stroke-width="1"/>
+  <line x1="137.5" y1="137.5" x2="76.7" y2="76.7" stroke="white" stroke-opacity="0.14" stroke-width="1"/>
 </svg>

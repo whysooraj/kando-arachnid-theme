@@ -1,9 +1,9 @@
 .menu-node {
-  --child-distance: 118px;
+  --child-distance: 132px;
   --grandchild-distance: 22px;
-  --center-size: 92px;
-  --submenu-size: 62px;
-  --child-size: 62px;
+  --center-size: 86px;
+  --submenu-size: 64px;
+  --child-size: 64px;
   --grandchild-size: 12px;
   --connector-width: 2px;
   --ease-snap: cubic-bezier(0.22, 1, 0.36, 1);
@@ -12,28 +12,29 @@
   font-family: "Archivo", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   transition: var(--menu-transition);
 
+  /* Positioning ---------------------------------------------------------------------- */
   &.child {
     transform: translate(
-      calc(max(var(--child-distance), 12px * var(--sibling-count)) * var(--dir-x)),
-      calc(max(var(--child-distance), 12px * var(--sibling-count)) * var(--dir-y))
+      calc(var(--child-distance) * var(--dir-x)),
+      calc(var(--child-distance) * var(--dir-y))
     );
   }
 
   &.active:has(> .hovered) > .child {
     transform:
       translate(
-        calc(max(var(--child-distance), 12px * var(--sibling-count)) * var(--dir-x)),
-        calc(max(var(--child-distance), 12px * var(--sibling-count)) * var(--dir-y))
+        calc(var(--child-distance) * var(--dir-x)),
+        calc(var(--child-distance) * var(--dir-y))
       )
-      scale(calc(1.04 - pow(var(--angle-diff) / 180, 0.25) * 0.06));
+      scale(calc(1.03 - pow(var(--angle-diff) / 180, 0.25) * 0.05));
 
     &.hovered {
       transform:
         translate(
-          calc(max(var(--child-distance), 12px * var(--sibling-count)) * var(--dir-x)),
-          calc(max(var(--child-distance), 12px * var(--sibling-count)) * var(--dir-y))
+          calc(var(--child-distance) * var(--dir-x)),
+          calc(var(--child-distance) * var(--dir-y))
         )
-        scale(1.14);
+        scale(1.1);
     }
   }
 
@@ -44,17 +45,19 @@
     );
   }
 
+  /* Layers --------------------------------------------------------------------------- */
   .web-ring-layer,
   .arrow-layer,
-  .icon-layer {
+  .icon-layer,
+  .label-layer {
     position: absolute;
     transition: var(--menu-transition);
     pointer-events: none;
   }
 
   .icon-container {
-    width: 58% !important;
-    height: 58% !important;
+    width: 44% !important;
+    height: 44% !important;
     color: var(--text-color);
     opacity: 0;
     transition: opacity 150ms ease, color 140ms ease, transform 180ms var(--ease-snap);
@@ -72,15 +75,16 @@
     box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42);
   }
 
+  /* Active Center Hub ---------------------------------------------------------------- */
   &.active > .icon-layer {
     top: calc(-1 * var(--center-size) / 2);
     left: calc(-1 * var(--center-size) / 2);
     width: var(--center-size);
     height: var(--center-size);
-    border-color: color-mix(in srgb, var(--text-color) 30%, transparent);
+    border-color: color-mix(in srgb, var(--text-color) 28%, transparent);
   }
 
-  &.active:not(:has(> .hovered)) > .icon-layer::after {
+  &.active > .icon-layer::after {
     content: "";
     position: absolute;
     inset: 6px;
@@ -89,13 +93,35 @@
     pointer-events: none;
   }
 
-  &.active > .icon-layer > .icon-container {
-    opacity: 1;
-    width: 44% !important;
-    height: 44% !important;
+  /* Show the Spider-Reticle emblem inside the root center hub instead of default apps icon */
+  &.type-root.active > .icon-layer > .icon-container {
+    opacity: 0 !important;
   }
 
-  &.active:has(> .hovered) > .icon-layer > .icon-container {
+  &.type-root.active > .icon-layer::before {
+    content: "";
+    position: absolute;
+    width: 38px;
+    height: 38px;
+    background-color: var(--text-color);
+    -webkit-mask: url(assets/spider-reticle.svg) no-repeat center / contain;
+    mask: url(assets/spider-reticle.svg) no-repeat center / contain;
+    transition: opacity 150ms ease, background-color 140ms ease;
+    pointer-events: none;
+  }
+
+  &.type-root.active:has(> .hovered) > .icon-layer::before {
+    opacity: 0;
+  }
+
+  /* Submenu center hubs keep their own icon when drilled in */
+  &.type-submenu.active > .icon-layer > .icon-container {
+    opacity: 1;
+    width: 40% !important;
+    height: 40% !important;
+  }
+
+  &.type-submenu.active:has(> .hovered) > .icon-layer > .icon-container {
     opacity: 0;
   }
 
@@ -103,15 +129,19 @@
     border-color: var(--accent-color);
   }
 
+  /* Concentric Spider-Web Ring (aligned 1:1 with --child-distance: 132px) */
   &.active > .web-ring-layer {
     width: 340px;
     height: 340px;
     top: -170px;
     left: -170px;
-    background: url(assets/web-ring.svg) no-repeat center / contain;
-    opacity: 0.9;
+    background-color: var(--text-color);
+    opacity: 0.92;
+    -webkit-mask: url(assets/web-ring.svg) no-repeat center / contain;
+    mask: url(assets/web-ring.svg) no-repeat center / contain;
   }
 
+  /* Directional Reticle Arrow */
   &.active > .arrow-layer {
     width: 0;
     height: 0;
@@ -136,6 +166,7 @@
     transform: rotate(var(--pointer-angle)) translateY(calc(-0.5 * var(--center-size) - 6px));
   }
 
+  /* Child Nodes ---------------------------------------------------------------------- */
   &.child > .icon-layer {
     top: calc(-1 * var(--child-size) / 2);
     left: calc(-1 * var(--child-size) / 2);
@@ -146,7 +177,7 @@
   &.child.type-submenu > .icon-layer::after {
     content: "";
     position: absolute;
-    bottom: 6px;
+    bottom: 7px;
     left: 50%;
     transform: translateX(-50%);
     width: 10px;
@@ -175,6 +206,7 @@
     opacity: 1;
   }
 
+  /* Parent Breadcrumb Node ----------------------------------------------------------- */
   &.parent > .icon-layer {
     top: calc(-1 * var(--submenu-size) / 2);
     left: calc(-1 * var(--submenu-size) / 2);
@@ -195,7 +227,7 @@
   &.parent.hovered.clicked > .icon-layer,
   &.child.hovered.clicked > .icon-layer,
   &.active.hovered.clicked > .icon-layer {
-    transform: scale(0.9);
+    transform: scale(0.92);
   }
 
   &.grandchild > .icon-layer {
@@ -208,6 +240,56 @@
 
   &.dragged.type-submenu {
     transition: none;
+  }
+
+  /* Node Labels (matching HTML mockup captions) -------------------------------------- */
+  .label-layer {
+    opacity: 0;
+    color: var(--text-color);
+    background-color: color-mix(in srgb, var(--surface-color) 92%, transparent);
+    border: 1px solid color-mix(in srgb, var(--text-color) 12%, transparent);
+    border-radius: 4px;
+    padding: 2px 7px;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 15px;
+    white-space: nowrap;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    z-index: 8;
+  }
+
+  &.child > .label-layer {
+    opacity: 1;
+  }
+
+  &.child.top > .label-layer {
+    bottom: calc(0.5 * var(--child-size) + 9px);
+    left: 0;
+    transform: translateX(-50%);
+  }
+
+  &.child.bottom > .label-layer {
+    top: calc(0.5 * var(--child-size) + 9px);
+    left: 0;
+    transform: translateX(-50%);
+  }
+
+  &.child.left > .label-layer {
+    top: 0;
+    right: calc(0.5 * var(--child-size) + 10px);
+    transform: translateY(-50%);
+  }
+
+  &.child.right > .label-layer {
+    top: 0;
+    left: calc(0.5 * var(--child-size) + 10px);
+    transform: translateY(-50%);
+  }
+
+  &.child.hovered > .label-layer {
+    border-color: var(--accent-color);
+    color: var(--text-color);
   }
 
   /* Connectors ----------------------------------------------------------------------- */
@@ -236,16 +318,16 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 18px;
-    height: 18px;
-    top: calc(-0.5 * var(--child-size) - 6px);
-    left: calc(0.5 * var(--child-size) - 12px);
-    border-radius: 4px;
+    width: 16px;
+    height: 16px;
+    top: calc(-0.5 * var(--child-size) - 5px);
+    left: calc(0.5 * var(--child-size) - 11px);
+    border-radius: 3px;
     background: var(--surface-color);
     border: 1px solid color-mix(in srgb, var(--text-color) 28%, transparent);
     color: var(--muted-color);
     font-family: "IBM Plex Mono", ui-monospace, monospace;
-    font-size: 10px;
+    font-size: 9.5px;
     font-weight: 500;
     text-transform: uppercase;
     pointer-events: none;
@@ -264,7 +346,7 @@
   }
 }
 
-/* Center Label ----------------------------------------------------------------------- */
+/* Center Text ------------------------------------------------------------------------ */
 .center-text {
   font-family: "Archivo", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   color: var(--text-color);
@@ -276,14 +358,14 @@
   overflow: visible;
 }
 
-/* Selection Wedges & Separators ------------------------------------------------------ */
+/* Selection Wedges ------------------------------------------------------------------- */
 .selection-wedges {
   mask: radial-gradient(
     circle at var(--center-x) var(--center-y),
     transparent 0%,
-    transparent 56px,
-    black 70px,
-    black 165px,
+    transparent 52px,
+    black 64px,
+    black 166px,
     transparent 190px
   );
 
@@ -296,20 +378,11 @@
   }
 }
 
-.wedge-separators .separator {
-  background: linear-gradient(
-    to right,
-    transparent 46px,
-    var(--web-color) 62px,
-    var(--web-color) 146px,
-    transparent 168px
-  );
-}
-
 @media (prefers-reduced-motion: reduce) {
   .menu-node,
   .menu-node .icon-layer,
   .menu-node .icon-container,
+  .menu-node .label-layer,
   .menu-node .arrow-layer,
   .menu-node .connector,
   .center-text {
