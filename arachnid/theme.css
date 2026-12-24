@@ -71,7 +71,7 @@
     justify-content: center;
     border-radius: 9999px;
     background-color: var(--surface-color);
-    border: 1.5px solid color-mix(in srgb, var(--accent-color) 86%, transparent);
+    border: 1px solid color-mix(in srgb, var(--text-color) 24%, transparent);
     box-shadow: 0 10px 24px rgba(0, 0, 0, 0.48);
   }
 
@@ -81,7 +81,7 @@
     left: calc(-1 * var(--center-size) / 2);
     width: var(--center-size);
     height: var(--center-size);
-    border: 1.5px solid var(--accent-color);
+    border: 1px solid color-mix(in srgb, var(--text-color) 28%, transparent);
   }
 
   &.active > .icon-layer::after {
@@ -89,7 +89,7 @@
     position: absolute;
     inset: 6px;
     border-radius: 9999px;
-    border: 1px solid color-mix(in srgb, var(--accent-color) 72%, transparent);
+    border: 1px solid color-mix(in srgb, var(--text-color) 14%, transparent);
     pointer-events: none;
   }
 
@@ -126,7 +126,11 @@
   }
 
   &.active:has(> .hovered) > .icon-layer {
-    border: 2px solid var(--accent-color);
+    border: 1.5px solid var(--accent-color);
+  }
+
+  &.active:has(> .hovered) > .icon-layer::after {
+    border-color: color-mix(in srgb, var(--accent-color) 55%, transparent);
   }
 
   /* Concentric Spider-Web Ring (aligned 1:1 with --child-distance: 132px) */
